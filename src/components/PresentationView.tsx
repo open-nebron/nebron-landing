@@ -6,71 +6,76 @@ import Navbar from "./Navbar";
 import GlassworksSection from "./GlassworksSection";
 
 const TOTAL_SLIDES = 4;
-const TRANSITION_DURATION_MS = 1200; // 1.2s smooth cinematic dissolve
-const TRANSITION_COOLDOWN_MS = 1500; // Lock buffer to absorb all inertia and rapid gestures
+const TRANSITION_COOLDOWN_MS = 900; // Gesture lock to absorb trackpad inertia without blocking clicks
 const SCROLL_THRESHOLD = 300;        // Intentional scroll requirement
 const SCROLL_DELAY_MS = 100;         // Delay before triggering transition
 
 export default function PresentationView() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [handle, setHandle] = useState("");
-  const isLockedRef = useRef(false);
+  const gestureLockedUntilRef = useRef(0);
   const touchStartY = useRef(0);
   const scrollAccumulatorRef = useRef(0);
   const resetTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const delayTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const handleInputRef = useRef<HTMLInputElement>(null);
 
-  const goToSlide = useCallback((index: number) => {
-    if (index >= 0 && index < TOTAL_SLIDES && !isLockedRef.current) {
-      isLockedRef.current = true;
-      scrollAccumulatorRef.current = 0;
-      setCurrentSlide(index);
-      setTimeout(() => {
-        isLockedRef.current = false;
-      }, TRANSITION_COOLDOWN_MS);
+  const clearPendingScroll = useCallback(() => {
+    scrollAccumulatorRef.current = 0;
+    if (resetTimeoutRef.current) {
+      clearTimeout(resetTimeoutRef.current);
+      resetTimeoutRef.current = null;
+    }
+    if (delayTimerRef.current) {
+      clearTimeout(delayTimerRef.current);
+      delayTimerRef.current = null;
     }
   }, []);
+
+  const goToSlide = useCallback(
+    (index: number) => {
+      if (index >= 0 && index < TOTAL_SLIDES) {
+        clearPendingScroll();
+        gestureLockedUntilRef.current = Date.now() + 400;
+        setCurrentSlide(index);
+      }
+    },
+    [clearPendingScroll]
+  );
 
   const nextSlide = useCallback(() => {
-    if (!isLockedRef.current) {
-      scrollAccumulatorRef.current = 0;
-      setCurrentSlide((prev: number) => {
-        if (prev < TOTAL_SLIDES - 1) {
-          isLockedRef.current = true;
-          setTimeout(() => {
-            isLockedRef.current = false;
-          }, TRANSITION_COOLDOWN_MS);
-          return prev + 1;
-        }
-        return prev;
-      });
-    }
-  }, []);
+    const now = Date.now();
+    if (now < gestureLockedUntilRef.current) return;
+    clearPendingScroll();
+    setCurrentSlide((prev: number) => {
+      if (prev < TOTAL_SLIDES - 1) {
+        gestureLockedUntilRef.current = now + TRANSITION_COOLDOWN_MS;
+        return prev + 1;
+      }
+      return prev;
+    });
+  }, [clearPendingScroll]);
 
   const prevSlide = useCallback(() => {
-    if (!isLockedRef.current) {
-      scrollAccumulatorRef.current = 0;
-      setCurrentSlide((prev: number) => {
-        if (prev > 0) {
-          isLockedRef.current = true;
-          setTimeout(() => {
-            isLockedRef.current = false;
-          }, TRANSITION_COOLDOWN_MS);
-          return prev - 1;
-        }
-        return prev;
-      });
-    }
-  }, []);
+    const now = Date.now();
+    if (now < gestureLockedUntilRef.current) return;
+    clearPendingScroll();
+    setCurrentSlide((prev: number) => {
+      if (prev > 0) {
+        gestureLockedUntilRef.current = now + TRANSITION_COOLDOWN_MS;
+        return prev - 1;
+      }
+      return prev;
+    });
+  }, [clearPendingScroll]);
 
   useEffect(() => {
-    let delayTimer: NodeJS.Timeout | null = null;
-
     // Wheel listener: accumulates deliberate scroll energy with delay confirmation
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
 
-      // Discard all incoming events while locked
-      if (isLockedRef.current) {
+      // Discard all incoming events while gesture cooldown is active
+      if (Date.now() < gestureLockedUntilRef.current) {
         scrollAccumulatorRef.current = 0;
         return;
       }
@@ -81,9 +86,9 @@ export default function PresentationView() {
         (scrollAccumulatorRef.current < 0 && e.deltaY > 0)
       ) {
         scrollAccumulatorRef.current = 0;
-        if (delayTimer) {
-          clearTimeout(delayTimer);
-          delayTimer = null;
+        if (delayTimerRef.current) {
+          clearTimeout(delayTimerRef.current);
+          delayTimerRef.current = null;
         }
       }
 
@@ -95,30 +100,40 @@ export default function PresentationView() {
       }
       resetTimeoutRef.current = setTimeout(() => {
         scrollAccumulatorRef.current = 0;
-        if (delayTimer) {
-          clearTimeout(delayTimer);
-          delayTimer = null;
+        if (delayTimerRef.current) {
+          clearTimeout(delayTimerRef.current);
+          delayTimerRef.current = null;
         }
       }, 350);
 
       // Check threshold with intentional delay
-      if (scrollAccumulatorRef.current >= SCROLL_THRESHOLD && !delayTimer) {
-        delayTimer = setTimeout(() => {
+      if (scrollAccumulatorRef.current >= SCROLL_THRESHOLD && !delayTimerRef.current) {
+        delayTimerRef.current = setTimeout(() => {
           scrollAccumulatorRef.current = 0;
-          delayTimer = null;
+          delayTimerRef.current = null;
           nextSlide();
         }, SCROLL_DELAY_MS);
-      } else if (scrollAccumulatorRef.current <= -SCROLL_THRESHOLD && !delayTimer) {
-        delayTimer = setTimeout(() => {
+      } else if (scrollAccumulatorRef.current <= -SCROLL_THRESHOLD && !delayTimerRef.current) {
+        delayTimerRef.current = setTimeout(() => {
           scrollAccumulatorRef.current = 0;
-          delayTimer = null;
+          delayTimerRef.current = null;
           prevSlide();
         }, SCROLL_DELAY_MS);
       }
     };
 
-    // Keyboard navigation
+    // Keyboard navigation (ignore when typing or activating interactive controls)
     const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        (e.key === " " && (tag === "BUTTON" || tag === "A"))
+      ) {
+        return;
+      }
       if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") {
         e.preventDefault();
         nextSlide();
@@ -150,15 +165,13 @@ export default function PresentationView() {
     window.addEventListener("touchend", handleTouchEnd, { passive: true });
 
     return () => {
-      if (delayTimer) {
-        clearTimeout(delayTimer);
-      }
+      clearPendingScroll();
       window.removeEventListener("wheel", handleWheel);
       window.removeEventListener("keydown", handleKeyDown);
       window.removeEventListener("touchstart", handleTouchStart);
       window.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [nextSlide, prevSlide]);
+  }, [clearPendingScroll, nextSlide, prevSlide]);
 
   return (
     <div className="fixed inset-0 h-screen w-screen overflow-hidden bg-[#08090d] select-none">
@@ -401,6 +414,8 @@ export default function PresentationView() {
               e.preventDefault();
               if (handle.trim()) {
                 window.open(`https://github.com/open-nebron?claim=${encodeURIComponent(handle.trim())}`, "_blank");
+              } else {
+                handleInputRef.current?.focus();
               }
             }}
             className="mt-8 sm:mt-10 mx-auto flex w-full max-w-md flex-col sm:flex-row items-center gap-2 rounded-2xl border border-white/20 bg-black/40 p-2 backdrop-blur-xl shadow-2xl transition-all focus-within:border-white/50"
@@ -408,6 +423,7 @@ export default function PresentationView() {
             <div className="flex w-full sm:w-auto flex-1 items-center px-3 py-1.5 text-white">
               <span className="font-mono text-sm text-slate-400 select-none">nebron.org/@</span>
               <input
+                ref={handleInputRef}
                 type="text"
                 value={handle}
                 onChange={(e) => setHandle(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, ""))}
