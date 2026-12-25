@@ -25,9 +25,14 @@ export default function Navbar({ activeSlide = 0, onSelectSlide }: NavbarProps) 
         <div className="flex items-center">
           <button
             onClick={(e) => handleNavClick(e, 0)}
-            className="text-left focus:outline-none"
+            className="flex items-center gap-2.5 text-left focus:outline-none group"
           >
-            <span className="text-xl font-bold tracking-widest text-white hover:text-slate-200 transition-colors">
+            <img
+              src="/logo-icon.jpg"
+              alt="Nebron"
+              className="h-8 w-8 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
+            />
+            <span className="text-xl font-bold tracking-widest text-white group-hover:text-slate-200 transition-colors">
               NEBRON
             </span>
           </button>

@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   title: "Nebron — High-Performance Real-Time Communication Platform",
   description:
     "Next-generation polyrepo communication ecosystem featuring sub-15ms spatial voice channels, low-latency messaging, and cryptographic identity.",
+  icons: {
+    icon: "/logo-icon.jpg",
+    apple: "/logo-icon.jpg",
+  },
 };
 
 export default function RootLayout({
