@@ -17,7 +17,19 @@ export default function Footer() {
             </span>
           </div>
 
-          <div className="flex items-center gap-6 text-xs">
+          <div className="flex flex-wrap items-center gap-6 text-xs">
+            <a href="/downloads" className="hover:text-white transition-colors">
+              Downloads
+            </a>
+            <a href="/privacy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </a>
+            <a href="/terms" className="hover:text-white transition-colors">
+              Terms of Service
+            </a>
+            <a href="/contact" className="hover:text-white transition-colors">
+              Contact Us
+            </a>
             <a
               href="https://github.com/open-nebron"
               target="_blank"
@@ -25,26 +37,6 @@ export default function Footer() {
               className="hover:text-white transition-colors"
             >
               GitHub
-            </a>
-            <a
-              href="#features"
-              className="hover:text-white transition-colors"
-            >
-              Features
-            </a>
-            <a
-              href="#architecture"
-              className="hover:text-white transition-colors"
-            >
-              Architecture
-            </a>
-            <a
-              href="https://github.com/open-nebron"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
-            >
-              Documentation
             </a>
           </div>
         </div>

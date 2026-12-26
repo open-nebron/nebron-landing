@@ -546,6 +546,15 @@ export default function DownloadsClient() {
             <Link href="/" className="hover:text-white transition-colors">
               ← Back to Home
             </Link>
+            <Link href="/privacy" className="hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-white transition-colors">
+              Terms of Service
+            </Link>
+            <Link href="/contact" className="hover:text-white transition-colors">
+              Contact Us
+            </Link>
             <a
               href={releasesUrl}
               target="_blank"

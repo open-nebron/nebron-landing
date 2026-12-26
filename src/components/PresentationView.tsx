@@ -489,7 +489,16 @@ export default function PresentationView() {
             <span className="font-bold text-white tracking-wider">NEBRON</span>
             <span>© 2026 Open Nebron. Open Source.</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a href="/privacy" className="hover:text-white transition-colors">
+              Privacy
+            </a>
+            <a href="/terms" className="hover:text-white transition-colors">
+              Terms
+            </a>
+            <a href="/contact" className="hover:text-white transition-colors">
+              Contact
+            </a>
             <a href="https://github.com/open-nebron" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">
               GitHub
             </a>
