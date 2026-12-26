@@ -2,12 +2,16 @@
 
 import { useState } from "react";
 
+import Link from "next/link";
+import { NEBRON_LOGIN_URL } from "@/lib/downloads";
+
 interface NavbarProps {
   activeSlide?: number;
   onSelectSlide?: (slideIndex: number) => void;
+  onOpenDownloads?: () => void;
 }
 
-export default function Navbar({ activeSlide = 0, onSelectSlide }: NavbarProps) {
+export default function Navbar({ activeSlide = 0, onSelectSlide, onOpenDownloads }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (e: React.MouseEvent, slideIndex: number) => {
@@ -88,13 +92,29 @@ export default function Navbar({ activeSlide = 0, onSelectSlide }: NavbarProps) 
           >
             GitHub
           </a>
+          {onOpenDownloads ? (
+            <button
+              type="button"
+              onClick={onOpenDownloads}
+              className="rounded-lg px-3.5 py-1.5 text-cyan-300 transition-colors hover:text-white hover:bg-white/5 font-semibold"
+            >
+              Downloads
+            </button>
+          ) : (
+            <Link
+              href="/downloads"
+              className="rounded-lg px-3.5 py-1.5 text-cyan-300 transition-colors hover:text-white hover:bg-white/5 font-semibold"
+            >
+              Downloads
+            </Link>
+          )}
         </nav>
 
         {/* Right Action Items */}
         <div className="hidden sm:flex items-center gap-3">
           {/* Login Button */}
           <a
-            href="https://github.com/open-nebron"
+            href={NEBRON_LOGIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center rounded-lg bg-white px-4 py-1.5 text-xs font-semibold text-slate-950 shadow-sm transition-all hover:bg-slate-200 active:scale-[0.98]"

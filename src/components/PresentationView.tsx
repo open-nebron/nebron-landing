@@ -4,6 +4,8 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Navbar from "./Navbar";
 import GlassworksSection from "./GlassworksSection";
+import DownloadsModal from "./DownloadsModal";
+import { NEBRON_REGISTER_URL, NEBRON_WEB_URL } from "@/lib/downloads";
 
 const TOTAL_SLIDES = 4;
 const TRANSITION_COOLDOWN_MS = 900; // Gesture lock to absorb trackpad inertia without blocking clicks
@@ -13,6 +15,7 @@ const SCROLL_DELAY_MS = 100;         // Delay before triggering transition
 export default function PresentationView() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [handle, setHandle] = useState("");
+  const [downloadsOpen, setDownloadsOpen] = useState(false);
   const gestureLockedUntilRef = useRef(0);
   const touchStartY = useRef(0);
   const scrollAccumulatorRef = useRef(0);
@@ -176,7 +179,11 @@ export default function PresentationView() {
   return (
     <div className="fixed inset-0 h-screen w-screen overflow-hidden bg-[#08090d] select-none">
       {/* Top Fixed Navbar */}
-      <Navbar activeSlide={currentSlide} onSelectSlide={goToSlide} />
+      <Navbar
+        activeSlide={currentSlide}
+        onSelectSlide={goToSlide}
+        onOpenDownloads={() => setDownloadsOpen(true)}
+      />
 
       {/* ============================================================== */}
       {/* 4-SIDED SMOOTH BLACK CINEMATIC VIGNETTE (Frame all 4 sides)    */}
@@ -288,10 +295,9 @@ export default function PresentationView() {
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             {/* Primary Action: Download Button */}
-            <a
-              href="https://github.com/open-nebron/desktop-app/releases"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => setDownloadsOpen(true)}
               className="group relative inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-xl transition-all hover:bg-slate-200 hover:scale-[1.02] active:scale-[0.98]"
             >
               <svg
@@ -308,11 +314,11 @@ export default function PresentationView() {
                 />
               </svg>
               <span>Download App</span>
-            </a>
+            </button>
 
             {/* Secondary Action: Launch Web Client */}
             <a
-              href="https://github.com/open-nebron/web-frontend"
+              href={NEBRON_WEB_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md px-7 py-3.5 text-sm font-semibold text-white transition-all hover:bg-white/15 hover:border-white/30 active:scale-[0.98]"
@@ -333,6 +339,9 @@ export default function PresentationView() {
               </svg>
             </a>
           </div>
+          <p className="mt-4 text-xs text-slate-400">
+            Web · Android APK · Windows (.exe / .msi) · Linux (.deb / AppImage / .rpm) · macOS (.dmg)
+          </p>
         </div>
       </div>
 
@@ -413,7 +422,7 @@ export default function PresentationView() {
             onSubmit={(e) => {
               e.preventDefault();
               if (handle.trim()) {
-                window.open(`https://github.com/open-nebron?claim=${encodeURIComponent(handle.trim())}`, "_blank");
+                window.open(`${NEBRON_REGISTER_URL}?username=${encodeURIComponent(handle.trim())}`, "_blank");
               } else {
                 handleInputRef.current?.focus();
               }
@@ -445,17 +454,16 @@ export default function PresentationView() {
 
           {/* Secondary Actions */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
-            <a
-              href="https://github.com/open-nebron/desktop-app/releases"
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => setDownloadsOpen(true)}
               className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 backdrop-blur-md px-5 py-2.5 text-white transition-all hover:bg-white/20 hover:border-white/40 active:scale-[0.98]"
             >
               <svg className="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" strokeWidth="2.2" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
               </svg>
-              <span>Download Desktop</span>
-            </a>
+              <span>Download All Platforms</span>
+            </button>
             <a
               href="https://github.com/open-nebron"
               target="_blank"
@@ -531,6 +539,8 @@ export default function PresentationView() {
           </button>
         ))}
       </div>
+
+      <DownloadsModal open={downloadsOpen} onClose={() => setDownloadsOpen(false)} />
     </div>
   );
 }
