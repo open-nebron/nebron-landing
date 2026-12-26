@@ -22,6 +22,10 @@ export default function PresentationView() {
   const resetTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const delayTimerRef = useRef<NodeJS.Timeout | null>(null);
   const handleInputRef = useRef<HTMLInputElement>(null);
+  const downloadsOpenRef = useRef(false);
+  useEffect(() => {
+    downloadsOpenRef.current = downloadsOpen;
+  }, [downloadsOpen]);
 
   const clearPendingScroll = useCallback(() => {
     scrollAccumulatorRef.current = 0;
@@ -75,6 +79,7 @@ export default function PresentationView() {
   useEffect(() => {
     // Wheel listener: accumulates deliberate scroll energy with delay confirmation
     const handleWheel = (e: WheelEvent) => {
+      if (downloadsOpenRef.current) return;
       e.preventDefault();
 
       // Discard all incoming events while gesture cooldown is active

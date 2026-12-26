@@ -208,8 +208,28 @@ export default function Navbar({ activeSlide = 0, onSelectSlide, onOpenDownloads
           >
             GitHub
           </a>
+          {onOpenDownloads ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenDownloads();
+              }}
+              className="block w-full text-left rounded-lg px-3 py-2 text-base font-semibold text-cyan-300 hover:bg-white/5 hover:text-white"
+            >
+              Downloads
+            </button>
+          ) : (
+            <Link
+              href="/downloads"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block rounded-lg px-3 py-2 text-base font-semibold text-cyan-300 hover:bg-white/5 hover:text-white"
+            >
+              Downloads
+            </Link>
+          )}
           <a
-            href="https://github.com/open-nebron"
+            href={NEBRON_LOGIN_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="block w-full text-center rounded-lg bg-white px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-slate-200 mt-2"
