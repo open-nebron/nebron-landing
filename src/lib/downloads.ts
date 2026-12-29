@@ -49,29 +49,29 @@ export const NEBRON_DOWNLOADS: PlatformDownload[] = [
     id: "windows",
     category: "desktop",
     name: "Windows",
-    version: "v1.1.3",
+    version: "v1.2.1",
     minSupportedVersion: "v1.0.0",
     updateMode: "optional",
-    subtitle: "Fast desktop app with custom frameless titlebar, system tray, and voice hotkeys.",
+    subtitle: "Stay in the conversation from your system tray. Use global shortcuts to mute your microphone or jump between chats.",
     requirements: "Windows 10 / 11 (64-bit)",
     installSteps: [
-      "Download the Setup (.exe) installer below.",
-      "Run the installer — if Windows SmartScreen prompts, click More info → Run anyway.",
+      "Choose Setup for a personal install, or MSI for a managed installation.",
+      "Open the installer and follow the setup prompts.",
       "Sign in securely via Zenuxs SSO in your default browser.",
     ],
     assets: [
       {
         label: "Setup (.exe)",
-        meta: "2.4 MB · x64",
+        meta: "4.9 MB · x64",
         ext: ".exe",
-        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.1.3/Nebron_1.1.3_x64-setup.exe",
+        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.2.1/Nebron_1.2.1_x64-setup.exe",
         primary: true,
       },
       {
         label: "Installer (.msi)",
-        meta: "3.4 MB · x64",
+        meta: "6.4 MB · x64",
         ext: ".msi",
-        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.1.3/Nebron_1.1.3_x64_en-US.msi",
+        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.2.1/Nebron_1.2.1_x64_en-US.msi",
       },
     ],
     accent: "from-sky-500/20 to-cyan-500/10",
@@ -80,37 +80,31 @@ export const NEBRON_DOWNLOADS: PlatformDownload[] = [
     id: "linux",
     category: "desktop",
     name: "Linux",
-    version: "v1.1.3",
+    version: "v1.2.1",
     minSupportedVersion: "v1.0.0",
     updateMode: "optional",
     policySource: "override",
-    subtitle: "Tauri v2 desktop build tuned for X11 & Wayland with WebRTC/LiveKit voice support.",
-    requirements: "Ubuntu 22.04+, Debian 12+, Fedora 39+, Arch",
+    subtitle: "Join voice rooms, share your screen and use push-to-talk with the Chromium desktop app.",
+    requirements: "64-bit Linux · Debian, Ubuntu or AppImage",
     installSteps: [
-      "Ubuntu / Debian: download .deb and install via dpkg or apt.",
-      "Portable AppImage: mark executable and launch anywhere.",
-      "Fedora / RHEL: install the .rpm package directly.",
+      "On Debian or Ubuntu, open the .deb with your software installer.",
+      "For the portable AppImage, enable execution under File Properties → Permissions.",
+      "Launch Nebron and sign in with your Zenuxs account.",
     ],
-    installCommand: "sudo dpkg -i Nebron_1.1.3_amd64.deb",
+    installCommand: "sudo dpkg -i Nebron_1.2.1_amd64.deb",
     assets: [
       {
         label: "Debian / Ubuntu (.deb)",
-        meta: "4.2 MB · amd64",
+        meta: "88.4 MB · amd64",
         ext: ".deb",
-        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.1.3/Nebron_1.1.3_amd64.deb",
+        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.2.1/Nebron_1.2.1_amd64.deb",
         primary: true,
       },
       {
         label: "AppImage",
-        meta: "79 MB · Universal",
+        meta: "112.7 MB · x86_64",
         ext: ".AppImage",
-        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.1.3/Nebron_1.1.3_amd64.AppImage",
-      },
-      {
-        label: "Fedora / RHEL (.rpm)",
-        meta: "4.2 MB · x86_64",
-        ext: ".rpm",
-        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.1.3/Nebron-1.1.3-1.x86_64.rpm",
+        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.2.1/Nebron_1.2.1_x86_64.AppImage",
       },
     ],
     accent: "from-emerald-500/20 to-teal-500/10",
@@ -119,22 +113,22 @@ export const NEBRON_DOWNLOADS: PlatformDownload[] = [
     id: "macos",
     category: "desktop",
     name: "macOS",
-    version: "v1.1.0",
+    version: "v1.2.1",
     minSupportedVersion: "v1.0.0",
     updateMode: "optional",
-    subtitle: "Universal binary compiled for both Apple Silicon (M1–M4) and Intel Macs.",
+    subtitle: "One installer for Apple silicon and Intel Macs, with native notifications and desktop shortcuts.",
     requirements: "macOS 11 Big Sur or newer (arm64 + x64)",
     installSteps: [
       "Open the downloaded .dmg disk image.",
       "Drag Nebron into your Applications folder.",
-      "If Gatekeeper asks on first launch, right-click Nebron → Open.",
+      "Launch Nebron from Applications and sign in.",
     ],
     assets: [
       {
         label: "Universal (.dmg)",
-        meta: "7.0 MB · arm64 + x64",
+        meta: "9.7 MB · arm64 + x64",
         ext: ".dmg",
-        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.1.0/Nebron_1.1.0_universal.dmg",
+        url: "https://github.com/open-nebron/desktop-app/releases/download/v1.2.1/Nebron_1.2.1_universal.dmg",
         primary: true,
       },
     ],
@@ -147,17 +141,17 @@ export const NEBRON_DOWNLOADS: PlatformDownload[] = [
     version: "v1.0.0",
     minSupportedVersion: "v1.0.0",
     updateMode: "none",
-    subtitle: "Full mobile client with spatial voice, reels, stories, notifications, and Crystel.",
+    subtitle: "Keep up with group chats, check your notifications and watch reels on the go.",
     requirements: "Android 8.0+ (ARM64 / ARMv7)",
     installSteps: [
       "Download the official APK from Zenuxs Drive.",
-      "Allow Install from unknown sources when prompted by Android.",
-      "Updates are pushed directly in-app (optional or forced via Admin config).",
+      "Open the downloaded APK and follow the Android installation prompts.",
+      "Open Nebron and sign in to find your Spaces and messages.",
     ],
     assets: [
       {
         label: "Download APK",
-        meta: "158 MB · Android 8+",
+        meta: "165 MB · Android 8+",
         ext: ".apk",
         url: NEBRON_ANDROID_APK_URL,
         primary: true,
@@ -171,12 +165,12 @@ export const NEBRON_DOWNLOADS: PlatformDownload[] = [
     name: "Web App",
     version: "Always Latest",
     updateMode: "auto",
-    subtitle: "Instant zero-install access in any modern browser with IndexedDB offline caching.",
+    subtitle: "Join conversations in a browser on your laptop, phone or tablet. No installer required.",
     requirements: "Chrome, Edge, Firefox, Safari, Brave, Opera",
     installSteps: [
       "Open app.nebron.live in your browser.",
-      "Sign in with your Zenuxs account — zero downloads needed.",
-      "Always runs the latest release automatically on reload.",
+      "Sign in with your Zenuxs account.",
+      "Allow microphone access when you join a voice room.",
     ],
     assets: [
       {
@@ -196,10 +190,9 @@ export const NEBRON_DOWNLOADS: PlatformDownload[] = [
 ];
 
 export const DEFAULT_RELEASE_NOTES = [
-  "Smoother Linux scrolling & viewport height fixes",
-  "Faster hover and cursor response (disabled heavy desktop blur)",
-  "Per-OS optional & force update system controlled from Admin Panel",
-  "Persistent IndexedDB caching for instant chat and page switching",
+  "Automatic game detection with per-game visibility settings",
+  "Desktop update prompts wait until calls finish",
+  "Chromium voice and screen sharing on Linux",
 ];
 
 function fmtVersion(v: unknown, fallback: string): string {
@@ -215,9 +208,47 @@ export function detectClientPlatform(): PlatformId {
 
   if (ua.includes("android")) return "android";
   if (plat.includes("win") || ua.includes("windows")) return "windows";
+  if (/iphone|ipad|ipod/.test(ua) || (plat.includes("mac") && navigator.maxTouchPoints > 1)) return "web";
   if (plat.includes("mac") || ua.includes("mac os x")) return "macos";
   if (plat.includes("linux") || ua.includes("linux") || ua.includes("x11")) return "linux";
   return "web";
+}
+
+function newer(tag: string, current: string) {
+  if (!/^v?\d+\.\d+\.\d+$/.test(tag)) return false;
+  return tag.replace(/^v/, "").localeCompare(current.replace(/^v/, ""), "en", { numeric: true }) > 0;
+}
+
+type ReleaseAsset = { name: string; size: number; state: string };
+export async function latestDesktop(platforms: PlatformDownload[]) {
+  const res = await fetch("https://api.github.com/repos/open-nebron/desktop-app/releases/latest", {
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!res.ok) return platforms;
+  const { tag_name: tag, assets } = await res.json() as { tag_name: string; assets: ReleaseAsset[] };
+  const desktops = NEBRON_DOWNLOADS.filter(p => p.category === "desktop");
+  if (!/^v\d+\.\d+\.\d+$/.test(tag) || !Array.isArray(assets)) return platforms;
+  const version = tag.slice(1);
+  const fileFor = (asset: DownloadAsset, base: PlatformDownload) => {
+    const name = asset.url.split("/").pop()?.replace(base.version.slice(1), version);
+    return assets.find(a => a.name === name && a.state === "uploaded" && a.size > 0);
+  };
+  // GitHub publishes installers independently. Wait until the full set exists.
+  if (!desktops.every(p => p.assets.every(a => fileFor(a, p)))) return platforms;
+  return platforms.map(p => {
+    const base = desktops.find(d => d.id === p.id);
+    if (!base || !newer(tag, p.version)) return p;
+    return {
+      ...p, version: tag,
+      assets: base.assets.map(asset => {
+        const file = fileFor(asset, base)!;
+        return {
+          ...asset, url: NEBRON_DESKTOP_RELEASES + "/download/" + tag + "/" + file.name,
+          meta: asset.meta.replace(/^[\d.]+ MB/, (file.size / 1e6).toFixed(1) + " MB"),
+        };
+      }),
+    };
+  });
 }
 
 export async function fetchLiveDownloads(): Promise<LiveDownloadsPayload> {
@@ -225,6 +256,7 @@ export async function fetchLiveDownloads(): Promise<LiveDownloadsPayload> {
     const res = await fetch(`${NEBRON_ADMIN_API_URL}/public/downloads`, {
       headers: { Accept: "application/json" },
       cache: "no-store",
+      signal: AbortSignal.timeout(4000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
@@ -233,6 +265,8 @@ export async function fetchLiveDownloads(): Promise<LiveDownloadsPayload> {
     const merged = NEBRON_DOWNLOADS.map((base) => {
       const live = p[base.id];
       if (!live) return base;
+      // The admin feed may lag behind a published installer.
+      if (base.category === "desktop" && !newer(live.version, base.version)) return base;
 
       const assets = base.assets.map((asset, idx) => {
         if (base.id === "windows") {
@@ -242,7 +276,7 @@ export async function fetchLiveDownloads(): Promise<LiveDownloadsPayload> {
         if (base.id === "linux") {
           if (idx === 0 && live.downloadUrl) return { ...asset, url: live.downloadUrl };
           if (idx === 1 && live.altDownloadUrl) return { ...asset, url: live.altDownloadUrl };
-          if (idx === 2 && live.rpmDownloadUrl) return { ...asset, url: live.rpmDownloadUrl };
+
         }
         if (base.id === "macos" && idx === 0 && live.downloadUrl) {
           return { ...asset, url: live.downloadUrl };
